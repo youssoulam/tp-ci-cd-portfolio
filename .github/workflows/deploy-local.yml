@@ -1,0 +1,23 @@
+name: Déploiement local sur Docker
+
+on:
+  workflow_dispatch:  # exécutable manuellement
+
+jobs:
+  deploy-local:
+    runs-on: self-hosted
+
+    steps:
+    - name: Cloner le dépôt
+      uses: actions/checkout@v3
+
+    - name: Construire l'image Docker localement
+      run: docker build -t portfolio-local:latest .
+
+    - name: Arrêter et supprimer l'ancien conteneur s'il existe
+      run: |
+        docker stop mon-portfolio || true
+        docker rm mon-portfolio || true
+
+    - name: Lancer le nouveau conteneur
+      run: docker run -d --name mon-portfolio -p 8080:80 portfolio-local:latest

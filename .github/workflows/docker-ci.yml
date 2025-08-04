@@ -1,0 +1,28 @@
+name: CI Docker - Build, Run, Push
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-run-push:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Cloner le dépôt
+      uses: actions/checkout@v3
+
+    - name: Build de l’image Docker
+      run: docker build -t lamyou87/ci-cd-uam_portfolio:latest .
+
+    - name: Lancer un conteneur (test local)
+      run: docker run -d --name test-container -p 8080:80 lamyou87/ci-cd-uam_portfolio:latest
+
+    - name: Vérifier que le conteneur tourne
+      run: docker ps
+
+    - name: Login Docker Hub
+      run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+    - name: Push de l’image
+      run: docker push lamyou87/ci-cd-uam_portfolio:latest
