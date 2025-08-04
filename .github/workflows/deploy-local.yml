@@ -8,7 +8,7 @@ jobs:
     runs-on: self-hosted
 
     steps:
-    - name: Cloner le dépôt
+    - name: Cloner le dépôt ici
       uses: actions/checkout@v3
 
     - name: Construire l'image Docker localement
